@@ -1,0 +1,38 @@
+@import '../styles/variables';
+
+// Definición del estilo para el botón submit en el Login
+.login-submit-button
+  width: 100%
+  padding: 1.25rem 2rem // p-5 equivalente en rem para Tailwind
+  border-radius: 9999px // rounded-full
+  border: none
+  font-size: 1.25rem // text-xl
+  font-weight: $font-semibold
+  display: flex
+  align-items: center
+  justify-content: center
+  gap: 0.75rem // gap-3
+  transition: all 0.2s ease-in-out
+  cursor: pointer
+  
+  // COLOR DEL BOTÓN: Fondo azul sólido y texto blanco (solución a la transparencia)
+  background-color: $app-primary
+  color: $text-white
+  
+  // SOMBRA SUTIL (Novedosa)
+  box-shadow: 0 10px 15px -3px rgba($app-primary, 0.2), 0 4px 6px -2px rgba($app-primary, 0.1)
+
+  // Estado hover y active para interactividad (novedoso)
+  &:hover:not(:disabled)
+    background-color: darken($app-primary, 5%)
+    box-shadow: 0 20px 25px -5px rgba($app-primary, 0.2), 0 10px 10px -5px rgba($app-primary, 0.1)
+
+  &:active:not(:disabled)
+    transform: scale(0.98) // active:scale-95
+
+  // Estado deshabilitado (transparencia controlada)
+  &:disabled
+    opacity: 0.6
+    cursor: not-allowed
+    background-color: mix($app-primary, $slate-300, 50%) // Mezclamos para un look más "pro"
+    box-shadow: none

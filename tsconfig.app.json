@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2023",
+    "useDefineForClassFields": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    /* verbatimModuleSyntax puede ser muy estricto con imports de librerías, 
+       si sigues teniendo problemas con useMutation, cámbialo a false */
+    "verbatimModuleSyntax": true, 
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Compatibilidad con tus archivos .js y Apollo */
+    "allowJs": true,                // ✅ Permite importar auth.js
+    "checkJs": false,               // ✅ No busca errores en tus archivos JS
+    "esModuleInterop": true,        // ✅ Mejora compatibilidad de módulos
+
+    /* Ajustes de validación para desarrollo fluido */
+    "strict": true,
+    "noUnusedLocals": false,        // ✅ Evita error si 'loading' no se usa aún
+    "noUnusedParameters": false,    // ✅ Evita error por parámetros no usados
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["src"]
+}

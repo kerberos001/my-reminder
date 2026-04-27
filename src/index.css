@@ -1,0 +1,28 @@
+@import "tailwindcss"; /* Si usas Tailwind v4, esta línea es vital */
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #F1F5F9; /* Fondo gris muy claro de la app */
+    /* Tipografía moderna sans-serif */
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F1F5F9;
+    /* Evita el scroll elástico de iOS al arrastrar horizontalmente */
+    overflow-x: hidden;
+    touch-action: pan-y;
+  }
+}
+
+@layer utilities {
+  /* Efecto Glassmorphism puro para el Drawer */
+  .bg-glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-xl;
+  }
+}
