@@ -1,27 +1,57 @@
-import { ApolloClient, InMemoryCache, ApolloLink, HttpLink } from '@apollo/client';
+import { ApolloClient, InMemoryCache, ApolloLink, HttpLink, split } from '@apollo/client';
+import { getMainDefinition } from '@apollo/client/utilities';
+import { GraphQLWsLink } from '@apollo/client/link/subscriptions';
+import { createClient } from 'graphql-ws';
 
-// 1. El link de transporte (el destino final)
-const httpLink = new HttpLink({
-  uri: 'http://localhost:8080/query',
-});
+// URLs de tu backend en Render
+const HTTP_URL = 'https://my-remender-backend.onrender.com/query';
+const WS_URL = 'wss://my-remender-backend.onrender.com/query'; // Nota el 'wss'
 
-// 2. El link de autenticación (el interceptor)
+// --- 1. LINK HTTP (Con Autenticación) ---
+const httpLink = new HttpLink({ uri: HTTP_URL });
+
 const authLink = new ApolloLink((operation, forward) => {
   const token = localStorage.getItem('token');
-
   operation.setContext(({ headers = {} }) => ({
     headers: {
       ...headers,
       authorization: token ? `Bearer ${token}` : '',
     }
   }));
-
   return forward(operation);
 });
 
-// 3. Encadenamiento directo: la forma más limpia de combinar links
-// authLink.concat(httpLink) crea la cadena: Auth -> HTTP
+const authenticatedHttpLink = authLink.concat(httpLink);
+
+// --- 2. LINK WEBSOCKET (Para tiempo real) ---
+const wsLink = new GraphQLWsLink(
+  createClient({
+    url: WS_URL,
+    connectionParams: () => {
+      const token = localStorage.getItem('token');
+      return {
+        Authorization: token ? `Bearer ${token}` : '',
+      };
+    },
+  })
+);
+
+// --- 3. EL "SPLIT" (El policía de tráfico) ---
+// Si la operación es una 'subscription', usa wsLink. Si no, usa authenticatedHttpLink.
+const splitLink = split(
+  ({ query }) => {
+    const definition = getMainDefinition(query);
+    return (
+      definition.kind === 'OperationDefinition' &&
+      definition.operation === 'subscription'
+    );
+  },
+  wsLink,
+  authenticatedHttpLink,
+);
+
+// --- 4. CONFIGURACIÓN FINAL DEL CLIENTE ---
 export const client = new ApolloClient({
-  link: authLink.concat(httpLink),
+  link: splitLink,
   cache: new InMemoryCache(),
 });
