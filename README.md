@@ -1,73 +1,27 @@
-# React + TypeScript + Vite
+# 📱 My Reminders Frontend (Bento UI)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interfaz de usuario moderna y minimalista inspirada en el diseño de **Bento Grids**. Optimizada para dispositivos móviles y enfocada en una experiencia de usuario fluida.
 
-Currently, two official plugins are available:
+## 🛠️ Tech Stack
+- **Framework:** React 18 con TypeScript
+- **Estilos:** Tailwind CSS (Diseño basado en utilidades)
+- **Cliente API:** Apollo Client (GraphQL)
+- **Animaciones:** Framer Motion (Transiciones fluidas y microinteracciones)
+- **Componentes UI:** Vaul (Drawers nativos de iOS style) y Lucide React (Iconografía)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🎨 Concepto de Diseño: "Bento Premium"
+- **Grillas Orgánicas:** Uso de tarjetas con bordes redondeados (`32px`+) para organizar la información.
+- **Feedback Visual:** Estados de carga con Shimmer/Skeleton y alertas en tiempo real.
+- **Paleta de Colores:** Uso de tonos Slate para tipografía y pasteles para indicadores de prioridad.
 
-## React Compiler
+## 🌟 Características
+- **Sincronización en Tiempo Real:** Las notificaciones aparecen instantáneamente gracias a las Subscriptions de Apollo.
+- **Modo Offline Ready:** Gestión de estado optimizada para evitar re-cargas innecesarias.
+- **Filtros Inteligentes:** Búsqueda y ordenamiento de recordatorios por prioridad en tiempo real.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 📂 Estructura del Proyecto
+```text
+src/
+├── components/     # Componentes visuales (Card, Detail, Panel)
+├── graphql/        # Queries, Mutations y Subscriptions (.ts)
+└── App.tsx         # Orquestador principal
